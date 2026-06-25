@@ -177,8 +177,9 @@ start_service() {
 }
 
 print_summary() {
-  local base_url
+  local base_url password
   base_url="$(grep '^SUBMANAGER_PUBLIC_BASE_URL=' "$INSTALL_DIR/app/.env" | cut -d= -f2-)"
+  password="$(cat "$INSTALL_DIR/admin-password.txt" 2>/dev/null || grep '^SUBMANAGER_ADMIN_PASSWORD=' "$INSTALL_DIR/app/.env" | cut -d= -f2-)"
   cat <<EOF
 
 ${APP_NAME} 已安装完成
@@ -186,7 +187,10 @@ ${APP_NAME} 已安装完成
 访问地址：
   $base_url
 
-管理密码：
+初始管理密码：
+  $password
+
+密码保存位置：
   cat $INSTALL_DIR/admin-password.txt
 
 配置文件：

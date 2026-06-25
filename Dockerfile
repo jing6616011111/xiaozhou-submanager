@@ -12,10 +12,9 @@ RUN groupadd --system submanager \
     && chown -R submanager:submanager /app /data
 
 COPY --chown=submanager:submanager submanager/ /app/submanager/
-
-USER submanager
+COPY --chown=submanager:submanager deploy/docker_entrypoint.py /app/docker_entrypoint.py
 
 EXPOSE 8819
 
+ENTRYPOINT ["python", "/app/docker_entrypoint.py"]
 CMD ["python", "-m", "submanager", "--host", "0.0.0.0", "--port", "8819", "--db-path", "/data/app.sqlite3"]
-

@@ -18,7 +18,7 @@ curl -fsSL https://raw.githubusercontent.com/jing6616011111/xiaozhou-submanager/
 
 ## 查看当前密码
 
-一键安装会把初始密码保存到：
+一键安装未指定 `ADMIN_PASSWORD` 时，会自动生成初始管理密码。安装结束会直接显示密码，同时也会保存到：
 
 ```bash
 cat /opt/xiaozhou-submanager/admin-password.txt
