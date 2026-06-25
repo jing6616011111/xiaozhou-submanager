@@ -38,7 +38,7 @@ cp .env.example .env
 ```
 
 编辑 `.env`：
-
+文件路径：`ls -la /opt/xiaozhou-submanager/app`
 ```env
 SUBMANAGER_ADMIN_PASSWORD=你的管理密码
 SUBMANAGER_SECRET_KEY=随机长密钥
