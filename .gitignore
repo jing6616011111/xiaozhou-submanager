@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+*.log
+.env
+.venv/
+venv/
+data/
+dist/
+docs/superpowers/
+*.tar.gz
+*.zip

@@ -1,0 +1,23 @@
+[Unit]
+Description=Subscription Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=submanager
+Group=submanager
+WorkingDirectory=/opt/submanager/current
+EnvironmentFile=/etc/submanager/submanager.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m submanager --host 127.0.0.1 --port 8819 --db-path /var/lib/submanager/app.sqlite3
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+StateDirectory=submanager
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+.git
+.DS_Store
+__pycache__
+*.py[cod]
+.env
+.venv
+venv
+data
+dist
+tests/__pycache__
+docs/superpowers
+

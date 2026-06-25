@@ -1,0 +1,15 @@
+services:
+  xiaozhou-submanager:
+    build:
+      context: .
+    container_name: xiaozhou-submanager
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SUBMANAGER_DB: /data/app.sqlite3
+    ports:
+      - "${SUBMANAGER_PORT:-8819}:8819"
+    volumes:
+      - ./data:/data
+
